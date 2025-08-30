@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jairo Acessórios Automotivo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>" type="image/svg+xml">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: '#FF7F00'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-pattern {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23FF7F00" opacity="0.1"/><path d="M0 0L100 100" stroke="%23FF7F00" stroke-width="2" opacity="0.2"/><path d="M100 0L0 100" stroke="%23FF7F00" stroke-width="2" opacity="0.2"/></svg>');
+            background-size: cover;
+        }
+        
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(255, 127, 0, 0.4);
+        }
+        
+        .map-container {
+            filter: grayscale(1) invert(0.9) contrast(1.2);
+        }
+        
+        .floating-button {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 127, 0, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 127, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 127, 0, 0); }
+        }
+    </style>
+</head>
+<body class="bg-primary text-white">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-primary shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <h1 class="text-2xl font-bold text-secondary"><i class="fas fa-car mr-2"></i>JAIRO <span class="text-white">ACESSÓRIOS</span></h1>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8">
+                <a href="#inicio" class="hover:text-secondary transition-colors">Início</a>
+                <a href="#produtos" class="hover:text-secondary transition-colors">Produtos</a>
+                <a href="#sobre" class="hover:text-secondary transition-colors">Sobre</a>
+                <a href="#localizacao" class="hover:text-secondary transition-colors">Localização</a>
+                <a href="#contato" class="hover:text-secondary transition-colors">Contato</a>
+            </nav>
+            
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-secondary focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary px-4 pb-4">
+            <a href="#inicio" class="block py-2 hover:text-secondary transition-colors">Início</a>
+            <a href="#produtos" class="block py-2 hover:text-secondary transition-colors">Produtos</a>
+            <a href="#sobre" class="block py-2 hover:text-secondary transition-colors">Sobre</a>
+            <a href="#localizacao" class="block py-2 hover:text-secondary transition-colors">Localização</a>
+            <a href="#contato" class="block py-2 hover:text-secondary transition-colors">Contato</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-pattern py-20 md:py-32 px-4">
+        <div class="container mx-auto text-center">
+            <h2 class="text-4xl md:text-6xl font-bold mb-4">JAIRO ACESSÓRIOS AUTOMOTIVO</h2>
+            <p class="text-xl md:text-2xl mb-8">Tudo para o seu carro com qualidade e preço justo</p>
+            <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-4">
+                <a href="https://wa.me/5588988338399" target="_blank" class="bg-secondary hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-full transition-colors flex items-center">
+                    <i class="fab fa-whatsapp mr-2"></i> Fale Conosco
+                </a>
+                <a href="#localizacao" class="border-2 border-secondary hover:bg-secondary text-secondary hover:text-white font-bold py-3 px-6 rounded-full transition-colors">
+                    Como Chegar
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="produtos" class="py-16 bg-gray-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-secondary">Nossos Produtos</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <div class="product-card bg-primary rounded-lg overflow-hidden shadow-lg border border-gray-800">
+                    <div class="h-48 bg-gray-800 flex items-center justify-center">
+                        <i class="fas fa-car-battery text-5xl text-secondary"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Acessórios Internos</h3>
+                        <p class="text-gray-400">Tapetes, volantes, capas de banco e muito mais</p>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card bg-primary rounded-lg overflow-hidden shadow-lg border border-gray-800">
+                    <div class="h-48 bg-gray-800 flex items-center justify-center">
+                        <i class="fas fa-tools text-5xl text-secondary"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Ferramentas</h3>
+                        <p class="text-gray-400">Kit de ferramentas e equipamentos para manutenção</p>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card bg-primary rounded-lg overflow-hidden shadow-lg border border-gray-800">
+                    <div class="h-48 bg-gray-800 flex items-center justify-center">
+                        <i class="fas fa-snowflake text-5xl text-secondary"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Ar Condicionado</h3>
+                        <p class="text-gray-400">Componentes e acessórios para ar condicionado automotivo</p>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card bg-primary rounded-lg overflow-hidden shadow-lg border border-gray-800">
+                    <div class="h-48 bg-gray-800 flex items-center justify-center">
+                        <i class="fas fa-lightbulb text-5xl text-secondary"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Iluminação</h3>
+                        <p class="text-gray-400">Lâmpadas, faróis, LEDs e kit de iluminação personalizada</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://wa.me/5588988338399?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20os%20produtos" class="inline-block bg-secondary hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full transition-colors">
+                    Ver Todos os Produtos
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="py-16 bg-primary">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                    <h2 class="text-3xl font-bold mb-6 text-secondary">Sobre Nossa Loja</h2>
+                    <p class="text-gray-300 mb-4">Há anos no mercado de Juazeiro do Norte, a Jairo Acessórios Automotivo oferece os melhores produtos para seu veículo com preços justos e atendimento especializado.</p>
+                    <p class="text-gray-300 mb-4">Nossa missão é proporcionar aos clientes uma experiência de compra diferenciada, com variedade de produtos e qualidade garantida.</p>
+                    <div class="flex items-center mt-6">
+                        <div class="bg-secondary rounded-full p-3 mr-4">
+                            <i class="fas fa-check-circle text-white text-xl"></i>
+                        </div>
+                        <p class="text-gray-300">Produtos de qualidade</p>
+                    </div>
+                    <div class="flex items-center mt-4">
+                        <div class="bg-secondary rounded-full p-3 mr-4">
+                            <i class="fas fa-check-circle text-white text-xl"></i>
+                        </div>
+                        <p class="text-gray-300">Atendimento personalizado</p>
+                    </div>
+                    <div class="flex items-center mt-4">
+                        <div class="bg-secondary rounded-full p-3 mr-4">
+                            <i class="fas fa-check-circle text-white text-xl"></i>
+                        </div>
+                        <p class="text-gray-300">Preços competitivos</p>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="bg-gray-800 rounded-lg overflow-hidden h-80 flex items-center justify-center">
+                        <i class="fas fa-store-alt text-8xl text-secondary opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="localizacao" class="py-16 bg-gray-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-secondary">Nossa Localização</h2>
+            
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                    <div class="bg-primary p-6 rounded-lg">
+                        <h3 class="text-xl font-bold mb-4 text-secondary">Endereço</h3>
+                        <p class="text-gray-300 mb-2"><i class="fas fa-map-marker-alt text-secondary mr-2"></i> R. das Flores, 392 - Loja 03 - Santa Tereza</p>
+                        <p class="text-gray-300 mb-6">Juazeiro do Norte - CE, 63010-000</p>
+                        
+                        <h3 class="text-xl font-bold mb-4 text-secondary">Horário de Funcionamento</h3>
+                        <p class="text-gray-300 mb-2"><i class="far fa-clock text-secondary mr-2"></i> Aberto ⋅ Fecha às 13:30</p>
+                        
+                        <h3 class="text-xl font-bold mb-4 text-secondary">Telefone</h3>
+                        <p class="text-gray-300 mb-2"><i class="fas fa-phone-alt text-secondary mr-2"></i> (88) 98833-8399</p>
+                        
+                        <div class="mt-8">
+                            <a href="https://www.google.com/maps/dir//R.+das+Flores,+392+-+Santa+Tereza,+Juazeiro+do+Norte+-+CE,+63010-000" target="_blank" class="inline-flex items-center bg-secondary hover:bg-orange-600 text-white font-bold py-2 px-4 rounded transition-colors">
+                                <i class="fas fa-directions mr-2"></i> Rotas no Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <div class="rounded-lg overflow-hidden h-96 map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.887070258451!2d-39.31538892501905!3d-7.212122392806958!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7a178dadf7804cb%3A0x5f0d5b5a5e5a5e5a!2sR.%20das%20Flores%2C%20392%20-%20Santa%20Tereza%2C%20Juazeiro%20do%20Norte%20-%20CE%2C%2063010-000!5e0!3m2!1spt-BR!2sbr!4v1685555555555!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="py-16 bg-primary">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-secondary">Entre em Contato</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-800 p-6 rounded-lg text-center">
+                    <div class="bg-secondary rounded-full p-4 inline-flex mb-4">
+                        <i class="fas fa-phone-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Telefone</h3>
+                    <p class="text-gray-300">(88) 98833-8399</p>
+                    <a href="tel:5588988338399" class="inline-block mt-4 text-secondary hover:text-orange-400 transition-colors">Ligar Agora</a>
+                </div>
+                
+                <div class="bg-gray-800 p-6 rounded-lg text-center">
+                    <div class="bg-secondary rounded-full p-4 inline-flex mb-4">
+                        <i class="fab fa-whatsapp text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">WhatsApp</h3>
+                    <p class="text-gray-300">Envie uma mensagem</p>
+                    <a href="https://wa.me/5588988338399" target="_blank" class="inline-block mt-4 text-secondary hover:text-orange-400 transition-colors">Enviar Mensagem</a>
+                </div>
+                
+                <div class="bg-gray-800 p-6 rounded-lg text-center">
+                    <div class="bg-secondary rounded-full p-4 inline-flex mb-4">
+                        <i class="fas fa-map-marker-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Visite-nos</h3>
+                    <p class="text-gray-300">R. das Flores, 392 - Loja 03</p>
+                    <a href="#localizacao" class="inline-block mt-4 text-secondary hover:text-orange-400 transition-colors">Ver no Mapa</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <h2 class="text-2xl font-bold text-secondary">JAIRO <span class="text-white">ACESSÓRIOS</span></h2>
+                    <p class="text-gray-400 mt-2">Tudo para o seu carro em Juazeiro do Norte</p>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <a href="https://www.facebook.com" target="_blank" class="text-gray-400 hover:text-secondary transition-colors">
+                        <i class="fab fa-facebook-f text-xl"></i>
+                    </a>
+                    <a href="https://www.instagram.com" target="_blank" class="text-gray-400 hover:text-secondary transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="https://wa.me/5588988338399" target="_blank" class="text-gray-400 hover:text-secondary transition-colors">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Jairo Acessórios Automotivo - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5588988338399" target="_blank" class="fixed bottom-6 right-6 bg-secondary text-white p-4 rounded-full shadow-lg floating-button z-40">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
